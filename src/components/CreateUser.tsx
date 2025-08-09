@@ -1,12 +1,25 @@
-import React, { useState } from 'react';
-import { useGetUsersQuery } from '../store/userStore';
-import { User } from '../types';
+import React, { useState } from "react";
+import useGetUsersQuery from "../store/userStore";
+import { User } from "../types";
 
 const CreateUser: React.FC = () => {
-  const { data: users = [] } = useGetUsersQuery();
-  const [localUsers, setLocalUsers] = useState<User[]>(users);
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const usersQuery = useGetUsersQuery(undefined, {
+    skip: false,
+    type: "",
+  });
+  const users: User[] = usersQuery.users || [];
+  const [localUsers, setLocalUsers] = useState<User[]>(
+    users.map((user) => ({
+      ...user,
+      username: user.username || "default_user",
+      phone: user.phone || "N/A",
+      website: user.website || "N/A",
+      role: user.role || "",
+      city: user.city || "",
+    }))
+  );
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -15,14 +28,16 @@ const CreateUser: React.FC = () => {
       id: localUsers.length + 1,
       name,
       email,
-      username: 'default_user', // Default value
-      phone: 'N/A', // Default value
-      website: 'N/A', // Default value
+      username: "default_user",
+      phone: "N/A",
+      website: "N/A",
+      role: "",
+      city: "",
     };
 
-    setLocalUsers([...localUsers, newUser]); // Update local state
-    setName('');
-    setEmail('');
+    setLocalUsers([...localUsers, newUser]);
+    setName("");
+    setEmail("");
   };
 
   return (

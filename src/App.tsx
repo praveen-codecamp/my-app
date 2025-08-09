@@ -1,19 +1,16 @@
+
 import React from 'react';
 import { Provider } from 'react-redux';
 import { store } from './store';
 import UserList from './components/UserList';
-import CreateUser from './components/CreateUser';
+import { Container } from '@mui/material';
 
-const App: React.FC = () => {
-  return (
-    <Provider store={store}>
-      <div>
-        <h1>RTK Query with JSONPlaceholder</h1>
-        <CreateUser />
-        <UserList />
-      </div>
-    </Provider>
-  );
-};
+const App: React.FC = () => (
+  <Provider store={store}>
+    <Container maxWidth="md">
+      <UserList />
+    </Container>
+  </Provider>
+);
 
 export default App;

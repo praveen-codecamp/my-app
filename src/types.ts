@@ -8,9 +8,12 @@ export interface Form {
   export interface User {
     id: number;
     name: string;
-    username: string;
     email: string;
-    phone: string;
-    website: string;
+    username?: string;
+    phone?: string;
+    website?: string;
+    role?: string;
+    city?: string;
+
   }
   

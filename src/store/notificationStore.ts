@@ -1,13 +1,25 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-export const notificationApi = createApi({
-  reducerPath: 'notificationApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
-  endpoints: (builder) => ({
-    getNotifications: builder.query<Notification[], void>({
-      query: () => 'notifications',
-    }),
-  }),
+interface NotificationState {
+  message: string | null;
+}
+
+const initialState: NotificationState = {
+  message: null,
+};
+
+const notificationSlice = createSlice({
+  name: 'notification',
+  initialState,
+  reducers: {
+    showMessage: (state, action: PayloadAction<string>) => {
+      state.message = action.payload;
+    },
+    clearMessage: (state) => {
+      state.message = null;
+    },
+  },
 });
 
-export const { useGetNotificationsQuery } = notificationApi;
+export const { showMessage, clearMessage } = notificationSlice.actions;
+export default notificationSlice.reducer;

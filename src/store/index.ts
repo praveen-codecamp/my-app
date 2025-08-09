@@ -1,20 +1,14 @@
-import { configureStore } from '@reduxjs/toolkit';
-import { formApi } from './formStore';
-import { userApi } from './userStore';
-import { notificationApi } from './notificationStore';
+import { configureStore } from "@reduxjs/toolkit";
+import userReducer from "./userStore";
+import formReducer from "./formStore";
+import notificationReducer from "./notificationStore";
 
 export const store = configureStore({
   reducer: {
-    [formApi.reducerPath]: formApi.reducer,
-    [userApi.reducerPath]: userApi.reducer,
-    [notificationApi.reducerPath]: notificationApi.reducer,
+    users: userReducer,
+    form: formReducer,
+    notification: notificationReducer,
   },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(
-      formApi.middleware,
-      userApi.middleware,
-      notificationApi.middleware
-    ),
 });
 
 export type RootState = ReturnType<typeof store.getState>;
